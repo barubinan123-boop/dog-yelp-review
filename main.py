@@ -14,9 +14,12 @@ ENTRY = (
     "I have survived 214 cartoon funerals from his lap, Gary."
 )
 
+MAX_ENTRY_LENGTH = 199
+
 
 def main() -> None:
-    assert 1 <= len(ENTRY) <= 199, len(ENTRY)
+    """Validate the one-line entry and write it to the output path."""
+    assert 1 <= len(ENTRY) <= MAX_ENTRY_LENGTH, len(ENTRY)
     assert "\n" not in ENTRY
     target = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
     target.parent.mkdir(parents=True, exist_ok=True)
